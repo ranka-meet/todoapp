@@ -1,0 +1,5 @@
+{
+  "name": "Notion-Style Todo App",
+  "description": "A clean and intuitive todo application inspired by Notion's design. Add tasks, set priorities and reminders, and swipe to complete.",
+  "requestFramePermissions": []
+}

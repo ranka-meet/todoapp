@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notion-Style Todo App</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#F7F7F5" />
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'notion-bg': '#F7F7F5',
+              'notion-bg-darker': '#EFEFEE',
+              'notion-text': '#37352F',
+              'notion-text-light': '#9B9A97',
+              'notion-border': '#E3E2E0',
+              // Dark mode colors
+              'notion-dark-bg': '#202124',
+              'notion-dark-bg-darker': '#353739',
+              'notion-dark-text': '#E8E6E3',
+              'notion-dark-text-light': '#9B9A97',
+              'notion-dark-border': '#444444',
+              // Priority colors
+              'priority-high': '#EB5757',
+              'priority-medium': '#F2994A',
+              'priority-low': '#2F80ED',
+              // Priority background colors (Light)
+              'priority-high-bg': '#FAE8E8',
+              'priority-medium-bg': '#FDEFE2',
+              'priority-low-bg': '#EAF2FD',
+              // Priority background colors (Dark)
+              'priority-high-bg-dark': 'rgba(235, 87, 87, 0.15)',
+              'priority-medium-bg-dark': 'rgba(242, 153, 74, 0.15)',
+              'priority-low-bg-dark': 'rgba(47, 128, 237, 0.15)',
+              // Analytics colors
+              'analytics-1': '#3b82f6',
+              'analytics-2': '#22c55e',
+              'analytics-3': '#f97316',
+              'analytics-4': '#a855f7',
+              'analytics-5': '#ec4899',
+              'analytics-6': '#14b8a6',
+            },
+            boxShadow: {
+              'glow': '0 0 25px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.04)',
+            },
+            keyframes: {
+              fadeIn: {
+                  'from': { opacity: '0', transform: 'translateY(10px)' },
+                  'to': { opacity: '1', transform: 'translateY(0)' },
+              },
+              fadeOut: {
+                  'from': { opacity: '1', transform: 'scale(1)' },
+                  'to': { opacity: '0', transform: 'scale(0.95)' },
+              },
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+              'fade-out': 'fadeOut 0.3s ease-in forwards',
+            }
+          },
+        },
+      }
+    </script>
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "chrono-node": "https://esm.sh/chrono-node@2.7.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-notion-bg dark:bg-notion-dark-bg">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
